@@ -64,7 +64,8 @@ Oracle source: `benday-client/benday` at
 
 ## Reuse provenance
 
-Source SHA for every copied file: `237e98b3f2e46e3843eece22ab2429ae0cb0708c`.
+Source SHA for the original foundation copies: `237e98b3f2e46e3843eece22ab2429ae0cb0708c`.
+Later reuse is pinned separately below.
 
 | source portion | destination | fidelity reason | licence / notice | status |
 |---|---|---|---|---|
@@ -86,6 +87,49 @@ Files deliberately **not** copied: `base.css`, `layout.css`, `components.css`,
 (independently written; `base`, `layout` and `landing` exist as a foundation
 subset), `dither.css`, `theme-effects.css` (reading phase), the publish
 workflow, and all React hooks/components/stores/tests.
+
+## Shared visual refresh (2026-12-01)
+
+The user requested the React version's visual refinements in Foldkit, including
+the shared visual layer rather than only the landing stylesheet. This changes
+the design tokens, typography, controls and CRT treatment of the existing
+foundation. It does not implement identity, reading, composition or settings.
+The original oracle above remains pinned for those contracts.
+
+The visual reference for this slice is `benday-client/benday` at
+`8276f83898687529f889dd561f84a87a8e598a42`. These reuse rows were recorded before
+transfer. The signed implementation is
+[`fd21572b7a651a35e8d87c3b1bfe4f2e683e45e5`](https://github.com/benday-client/benday-foldkit/commit/fd21572b7a651a35e8d87c3b1bfe4f2e683e45e5).
+
+| source portion at that SHA | destination | fidelity reason and required proof | licence / notice | status |
+|---|---|---|---|---|
+| `src/styles/tokens.css` | `apps/benday/src/styles/tokens.css` | shared neutral input and faint-line roles, hard shadow, dark dither backdrop and light 20%-ink backdrop; inspect both schemes at desktop and mobile widths | Benday adaptation, GPL-3.0-only in this implementation | recorded before adaptation; both schemes inspected at 1280px and 390px; no dialog-rendering claim |
+| `src/styles/texture.css` | `apps/benday/src/styles/texture.css` | fixed non-intercepting grain, scanlines, vignette and slow roll; browser proof must cover reduced motion and text selection | Benday adaptation, GPL-3.0-only; no upstream SVG asset | recorded before adaptation; reduced motion and native text selection passed in Chromium, Firefox and WebKit; live roll and non-intercepting glass observed in the production preview |
+| `src/styles/landing.css`, button treatment in `src/styles/components.css` | `apps/benday/src/styles/landing.css`, shared `controls.css` and `appStyles.ts` | independently adapt the responsive serif display, ruled metadata and outlined action; keep the foundation action disabled and preserve keyboard entry | independently adapted foundation CSS, GPL-3.0-only | recorded before adaptation; four paint profiles passed in each engine with the action disabled; keyboard entry and query-route focus passed |
+| `src/assets/crt-grain.png` | `apps/benday/src/assets/crt-grain.png` | original generated tile; source SHA-256 observed as `b19c0ccf9e5f2310b582d45a7f1f0fcde10bd1718c21737ea5c793b985fc49fa`; require identical target bytes | Benday-generated asset, GPL-3.0-only; not dollpds's AGPL SVG | recorded before copy; source, target and PNG decoded from emitted CSS have the same SHA-256 |
+| `public/licenses/{departure-mono,instrument-serif,instrument-sans}.txt` | `apps/benday/public/licenses/` | full copyright and SIL OFL texts must accompany the emitted webfonts in `dist/licenses`, not merely remain in an unused source sidecar | each font remains SIL OFL 1.1, with its own copyright notice | recorded before copy; all three public and emitted notices byte-match the originals; all three font families loaded in every paint profile |
+
+There is no dialog or settings view in this foundation. Shared backdrop tokens
+can be carried over, but their presence is not visual evidence for an
+unimplemented dialog. The existing landing is the renderable preview of the
+shared layer; the earlier foundation blockers remain open.
+
+The local static-check components passed: typecheck, type-aware lint, source
+policy (54 authored files), development privacy, 15 policy fixtures, eight
+strict package-consumer proofs and the production build. The six-file
+formatting check passed. The landing browser specification and its result
+gate passed with **30 tests**, zero skipped or retried, across Chromium,
+Firefox and WebKit. Production screenshots were inspected in dark and light
+at 1280×800 and 390×844, without horizontal overflow.
+
+Fresh-checkout CI for the signed implementation passed the full `pnpm check`
+gate: [run 46635397525](https://github.com/benday-client/benday-foldkit/actions/runs/46635397525)
+on [Foldkit PR #9](https://github.com/benday-client/benday-foldkit/pull/9).
+
+The local dev-style probe had one transient transparent-body failure before
+passing unchanged. An instrumented Chromium load observed all twelve
+stylesheets, the expected dark background and no browser or request errors.
+The transient's cause was not established; no causal fix is claimed.
 
 ## Adversarial review dispositions (2026-11-22 night)
 
